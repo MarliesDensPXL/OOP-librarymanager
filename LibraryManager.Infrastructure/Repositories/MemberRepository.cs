@@ -24,8 +24,6 @@ namespace LibraryManager.Infrastructure.Repositories
             _members.Add(new Member(Guid.NewGuid(), "Frank", "Miller"));
             _members.Add(new Member(Guid.NewGuid(), "Grace", "Davis"));
             _members.Add(new Member(Guid.NewGuid(), "Henry", "Rodriguez"));
-
-
         }
 
         public void Add(Member member)
