@@ -52,6 +52,8 @@ Vervolledig de `LibraryManager.Domain.Common`- en `LibraryManager.Domain.Enititi
 
 ### Abstractions
 
+Er werden al een aantal interfaces gedefinieerd in de `LibraryManager.Application.Abstractions` namespace. Deze zijn compleet en moet je verder in deze oefening implementeren.
+
 ### MemberService
 
 Vervolledig de klasse `LibraryManager.Application.Services.MemberService`:
