@@ -136,7 +136,7 @@ namespace LibraryManager.Wpf
         {
             Book newBook;
 
-            //TODO: Use LibraryService to get book details from OpenLibrary API using the ISBN from addBookTextBox, then add it to the library and refresh the list.
+            //TODO: Use LibraryService to get book details from OpenLibrary API using the ISBN from newBookIsbnTextBox, then add it to the library and refresh the list.
             //
             //Use one of the following ISBN codes to test:
             //1. 9780439023481
