@@ -83,6 +83,8 @@ Maak een klasse `LibraryManager.Application.Services.LibraryService`:
 - Voorzie een methode `void ReturnItem(Guid itemId)`
     - Gebruik de ILibraryItemRepository om het item op te halen op basis van het opgegeven itemId
     - Controleer of het item mag worden teruggebracht met een type check op basis van de `ILoanable` interface
+    - Controleer of het item momenteel is uitgeleend
+    - Gooi een `InvalidOperationException` als het item niet aan de voorwaarden voldoet om teruggebracht te worden
     - Gebruik de `Return` methode van het item om het terug te brengen
     - Gebruik de ILibraryItemRepository om het bijgewerkte item op te slaan
 
