@@ -144,32 +144,8 @@ namespace LibraryManager.Wpf
         {
             //TODO: Use LibraryService to return the selected item, then refresh the item details to show updated loan status and enable/disable buttons accordingly.
             //      Make sure to confirm the return action with the user before proceeding.
-            if (libraryItemsListBox.SelectedItem is LibraryItem selectedItem && selectedItem is ILoanable loanable)
-            {
-                var result = MessageBox.Show($"Return item loaned by {loanable.LoanedBy}?", "Confirm Return", MessageBoxButton.YesNo, MessageBoxImage.Question);
-
-                if (result == MessageBoxResult.Yes)
-                {
-                    try
-                    {
-                        _libraryService.ReturnItem(selectedItem.Id);
-                        MessageBox.Show("Item successfully returned.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-
-                        // Refresh the item to get updated loan status
-                        var updatedItem = _libraryService.GetItemById(selectedItem.Id);
-                        if (updatedItem is ILoanable updatedLoanable)
-                        {
-                            UpdateLoanStatus(updatedLoanable);
-                            loanButton.IsEnabled = true;
-                            returnButton.IsEnabled = false;
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show($"Error returning item: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
-                }
-            }
+            
+            
         }
 
         private async void OnAddBookButtonClicked(object sender, RoutedEventArgs e)
