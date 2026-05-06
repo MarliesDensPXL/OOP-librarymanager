@@ -1,6 +1,6 @@
 ﻿using LibraryManager.Domain.Common;
 
-namespace LibraryManager.Domain.Abstractions
+namespace LibraryManager.Application.Abstractions
 {
     public interface ILibraryItemRepository
     {
