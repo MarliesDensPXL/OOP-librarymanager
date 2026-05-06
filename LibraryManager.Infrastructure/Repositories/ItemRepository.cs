@@ -4,7 +4,7 @@ using LibraryManager.Domain.Entities;
 
 namespace LibraryManager.Infrastructure.Repositories
 {
-    public class ItemRepository : ILibraryItemRepository
+    public class ItemRepository 
     {
         private readonly List<LibraryItem> _items = new List<LibraryItem>();
 

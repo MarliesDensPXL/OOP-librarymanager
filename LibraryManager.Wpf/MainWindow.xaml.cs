@@ -27,12 +27,7 @@ namespace LibraryManager.Wpf
             InitializeComponent();
 
             //TODO: Initialize services with their dependencies
-            ILibraryItemRepository itemRepository = new ItemRepository();
-            IMemberRepository memberRepository = new MemberRepository();
-            IBookApiClient bookApiClient = new BookApiClient(new HttpClient());
 
-            _libraryService = new LibraryService(itemRepository, bookApiClient);
-            _memberService = new MemberService(memberRepository);
         }
 
         private void OnWindowLoaded(object sender, RoutedEventArgs e)
@@ -65,23 +60,16 @@ namespace LibraryManager.Wpf
 
         private void DisplayLoanableInfo(LibraryItem selectedItem)
         {
-            //TODO: Display loan status and enable/disable loan/return buttons accordingly.
+            //TODO: Call UpdateLoanStatus() and enable/disable loan/return buttons accordingly.
+            // Or if the item is not loanable, show "This item cannot be loaned" in the loanStatusTextBox and disable memberComboBox and buttons.
 
-            if (selectedItem is ILoanable loanable)
-            {
-                UpdateLoanStatus(loanable);
-                loanButton.IsEnabled = loanable.IsAvailable;
-                returnButton.IsEnabled = !loanable.IsAvailable;
-            }
-            else
-            {
-                loanStatusTextBox.Background = new SolidColorBrush(Color.FromRgb(240, 240, 240));
-                loanStatusTextBox.Text = "This item cannot be loaned";
-                memberComboBox.SelectedItem = null;
-                memberComboBox.IsEnabled = false;
-                loanButton.IsEnabled = false;
-                returnButton.IsEnabled = false;
-            }
+
+        }
+
+        private void UpdateLoanStatus(ILoanable loanable)
+        {
+            //TODO: Update the loanStatusTextBox to show if the item is available or who it's loaned to, and enable/disable the memberComboBox accordingly.
+
         }
 
         private void DisplayItemDetails(LibraryItem item)
@@ -103,11 +91,7 @@ namespace LibraryManager.Wpf
           
         }
 
-        private void UpdateLoanStatus(ILoanable loanable)
-        {
-            //TODO: Update the loanStatusTextBox to show if the item is available or who it's loaned to, and enable/disable the memberComboBox accordingly.
 
-        }
 
         private void ClearItemDetails()
         {

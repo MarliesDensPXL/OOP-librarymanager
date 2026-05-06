@@ -75,13 +75,14 @@ Maak een klasse `LibraryManager.Application.Services.LibraryService`:
 - Voorzie een methode `void UpdateItem(LibraryItem item)` die een bestaand bibliotheekitem bijwerkt, gebruik hiervoor de ILibraryItemRepository`
 - Voorzie een methode `void LoanItem(Guid itemId, Member member, DateTime startDate)`
     - Gebruik de ILibraryItemRepository om het item op te halen op basis van het opgegeven itemId
-    - Controleer of het item mag uitgeleend worden op basis van de `ILoanable` interface
+    - Controleer of het item mag uitgeleend worden met een type check op basis van de `ILoanable` interface. 
     - Contorleer of het item beschikbaar is 
+    - Gooi een `InvalidOperationException` als het item niet aan de voorwaarden voldoet om uitgeleend te worden
     - Gebruik de `LoanTo` methode van het item om het uit te lenen aan het opgegeven lid en startdatum
     - Gebruik de ILibraryItemRepository om het bijgewerkte item op te slaan
 - Voorzie een methode `void ReturnItem(Guid itemId)`
     - Gebruik de ILibraryItemRepository om het item op te halen op basis van het opgegeven itemId
-    - Controleer of het item mag worden teruggebracht op basis van de `ILoanable` interface
+    - Controleer of het item mag worden teruggebracht met een type check op basis van de `ILoanable` interface
     - Gebruik de `Return` methode van het item om het terug te brengen
     - Gebruik de ILibraryItemRepository om het bijgewerkte item op te slaan
 
@@ -90,7 +91,10 @@ Maak een klasse `LibraryManager.Application.Services.LibraryService`:
 ### Repositories
 
 - Implementeer de `ILibraryItemRepository` interface in de bestaande `ItemRepository` klasse. Deze klasse is verantwoordelijk voor het beheren van de bibliotheekitems.
-- Implementeer de `IMemberService` interface in de bestaande `MemberRepository` klasse. Deze klasse is verantwoordelijk voor het beheren van leden.
+- Implementeer de `IMemberRepository` interface in de bestaande `MemberRepository` klasse. Deze klasse is verantwoordelijk voor het beheren van leden.
+
+> [!NOTE]
+> De implementatie van de verschillende methodes is al volledig voorzien in de `ItemRepository` en `MemberRepository` klassen. Je hoeft hier dus geen extra code aan toe te voegen, je moet er alleen voor zorgen dat deze klassen de juiste interfaces implementeren!
 
 ### Clients
 

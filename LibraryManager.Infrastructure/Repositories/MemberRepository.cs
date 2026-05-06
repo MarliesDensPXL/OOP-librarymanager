@@ -3,7 +3,7 @@ using LibraryManager.Domain.Abstractions;
 
 namespace LibraryManager.Infrastructure.Repositories
 {
-    public class MemberRepository : IMemberRepository
+    public class MemberRepository 
     {
         private readonly List<Member> _members = new List<Member>();
 
