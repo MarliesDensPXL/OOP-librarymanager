@@ -1,4 +1,4 @@
-﻿using LibraryManager.Domain.Contracts;
+﻿using LibraryManager.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -9,21 +9,10 @@ using System.Threading.Tasks;
 
 namespace LibraryManager.Domain.Entities
 {
-    public class Member : Entity
+    public class Member 
     {
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
-        public string FullName { get => $"{FirstName} {LastName}"; }
+        public string FirstName { get; }
+        public string LastName { get; }
 
-        public Member(Guid id, string firstName, string lastName) 
-        {
-            Id = id;
-            FirstName = firstName;
-            LastName = lastName;
-        }
-
-        public Member(string firstName, string lastName) : this(Guid.NewGuid(), firstName, lastName)
-        {
-        }
     }
 }

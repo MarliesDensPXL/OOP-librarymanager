@@ -1,6 +1,6 @@
 ﻿using LibraryManager.Domain.Entities;
 
-namespace LibraryManager.Domain.Contracts
+namespace LibraryManager.Domain.Common
 {
     public interface ILoanable
     {

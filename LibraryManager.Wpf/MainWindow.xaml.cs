@@ -1,7 +1,7 @@
-﻿using LibraryManager.Application.Abstractions;
-using LibraryManager.Application.Services;
+﻿using LibraryManager.Domain.Abstractions;
+using LibraryManager.Domain.Services;
 using LibraryManager.Domain.Common;
-using LibraryManager.Domain.Contracts;
+using LibraryManager.Domain.Common;
 using LibraryManager.Domain.Entities;
 using LibraryManager.Infrastructure.Clients;
 using LibraryManager.Infrastructure.Repositories;
@@ -35,37 +35,32 @@ namespace LibraryManager.Wpf
             _memberService = new MemberService(memberRepository);
         }
 
+        private void OnWindowLoaded(object sender, RoutedEventArgs e)
+        {
+            LoadLibraryItems();
+            LoadMembers();
+        }
+
         private void LoadLibraryItems(LibraryItem itemToSelect = null)
         {
             //TODO: Use LibraryService to get all items and set as ItemsSource for libraryItemsListBox
-            libraryItemsListBox.ItemsSource = _libraryService.GetAllItems();
 
-            if(itemToSelect is not null)
-            {
-                libraryItemsListBox.SelectedItem = itemToSelect;
-                libraryItemsListBox.ScrollIntoView(itemToSelect);
-            }
+
+            //TODO: If not null, set the itemToSelect as the selected item in the listbox and scroll it into view.
+            //TIP: myListBox.ScrollIntoView(...)
+
         }
 
         private void LoadMembers()
         {
             //TODO: Use MemberService to get all members and set as ItemsSource for memberComboBox
-            memberComboBox.ItemsSource = _memberService.GetAllMembers();
+
         }
 
         private void OnLibraryItemsListBoxSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            //TODO: Call DisplayItemDetails & DisplayLoanableInfo OR ClearItemDetails
+            //TODO: Call DisplayItemDetails + DisplayLoanableInfo OR ClearItemDetails when no item is selected
 
-            if (libraryItemsListBox.SelectedItem is LibraryItem selectedItem)
-            {
-                DisplayItemDetails(selectedItem);
-                DisplayLoanableInfo(selectedItem);
-            }
-            else
-            {
-                ClearItemDetails();
-            }
         }
 
         private void DisplayLoanableInfo(LibraryItem selectedItem)
@@ -105,40 +100,13 @@ namespace LibraryManager.Wpf
             locationTextBox.Text = item.Location;
 
             //TODO: Show and populate type-specific properties based on the actual type of the item (Book, Game, Magazine)
-            if (item is Book book)
-            {
-                bookPropertiesGrid.Visibility = Visibility.Visible;
-                authorTextBox.Text = book.Author;
-                isbnTextBox.Text = book.Isbn;
-            }
-            else if (item is Game game)
-            {
-                gamePropertiesGrid.Visibility = Visibility.Visible;
-                platformTextBox.Text = game.Platform;
-                pegiTextBox.Text = game.Pegi.ToString();
-            }
-            else if (item is Magazine magazine)
-            {
-                magazinePropertiesGrid.Visibility = Visibility.Visible;
-                issueNumberTextBox.Text = magazine.IssueNumber.ToString();
-            }
+          
         }
 
         private void UpdateLoanStatus(ILoanable loanable)
         {
-            if (loanable.IsAvailable)
-            {
-                loanStatusTextBox.Text = "Available";
-                loanStatusTextBox.Background = Brushes.LightGreen;
-                memberComboBox.IsEnabled = true;
-            }
-            else
-            {
-                loanStatusTextBox.Text = $"Loaned to: {loanable.LoanedBy} (Return: {loanable.ReturnDate?.ToShortDateString()})";
-                loanStatusTextBox.Background = Brushes.LightPink;
-                memberComboBox.SelectedItem = null;
-                memberComboBox.IsEnabled = false;
-            }
+            //TODO: Update the loanStatusTextBox to show if the item is available or who it's loaned to, and enable/disable the memberComboBox accordingly.
+
         }
 
         private void ClearItemDetails()
@@ -168,35 +136,14 @@ namespace LibraryManager.Wpf
 
         private void OnLoanButtonClicked(object sender, RoutedEventArgs e)
         {
-            if (libraryItemsListBox.SelectedItem is LibraryItem selectedItem && 
-                memberComboBox.SelectedItem is Member selectedMember)
-            {
-                try
-                {
-                    _libraryService.LoanItem(selectedItem.Id, selectedMember, DateTime.Today);
+            //TODO: Use LibraryService to loan the selected item to the selected member, then refresh the item details to show updated loan status and enable/disable buttons accordingly.
 
-                    // Refresh the item to get updated loan status
-                    var updatedItem = _libraryService.GetItemById(selectedItem.Id);
-                    if (updatedItem is ILoanable loanable)
-                    {
-                        UpdateLoanStatus(loanable);
-                        loanButton.IsEnabled = false;
-                        returnButton.IsEnabled = true;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error loaning item: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-            }
-            else
-            {
-                MessageBox.Show("Please select a member.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
-            }
         }
 
         private void OnReturnButtonClicked(object sender, RoutedEventArgs e)
         {
+            //TODO: Use LibraryService to return the selected item, then refresh the item details to show updated loan status and enable/disable buttons accordingly.
+            //      Make sure to confirm the return action with the user before proceeding.
             if (libraryItemsListBox.SelectedItem is LibraryItem selectedItem && selectedItem is ILoanable loanable)
             {
                 var result = MessageBox.Show($"Return item loaned by {loanable.LoanedBy}?", "Confirm Return", MessageBoxButton.YesNo, MessageBoxImage.Question);
@@ -227,6 +174,8 @@ namespace LibraryManager.Wpf
 
         private async void OnAddBookButtonClicked(object sender, RoutedEventArgs e)
         {
+            Book newBook;
+
             //TODO: Use LibraryService to get book details from OpenLibrary API using the ISBN from addBookTextBox, then add it to the library and refresh the list.
             //
             //Use one of the following ISBN codes to test:
@@ -235,18 +184,15 @@ namespace LibraryManager.Wpf
             //3. 9780307474278
             //4. 9780061122415
 
-            Book newbook = await _libraryService.CreateBookFromOpenLibraryAsync(newBookIsbnTextBox.Text, newBookLocationTextBox.Text);
-            _libraryService.AddItem(newbook);
+
+
+
             LoadLibraryItems(newbook);
 
             newBookIsbnTextBox.Clear();
             newBookLocationTextBox.Clear();
         }
 
-        private void OnWindowLoaded(object sender, RoutedEventArgs e)
-        {
-            LoadLibraryItems();
-            LoadMembers();
-        }
+
     }
 }

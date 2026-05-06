@@ -1,4 +1,4 @@
-﻿using LibraryManager.Domain.Contracts;
+﻿using LibraryManager.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,20 +8,16 @@ using System.Threading.Tasks;
 
 namespace LibraryManager.Domain.Common
 {
-    public abstract class LibraryItem : Entity
+    public class LibraryItem
     {
-        public string? Title { get; set; }
-        public int? Year { get; set; }
-        public string? Location { get; set; }
-        public string? Genre { get; set; }
 
-        public override string ToString()
-        {
-            return $""""
-                {Title} ({Year}) 
-                    Genre: {Genre}
-                    Locatie: {Location}
-                """";
-        }
+        //public override string ToString()
+        //{
+        //    return $""""
+        //        {Title} ({Year}) 
+        //            Genre: {Genre}
+        //            Locatie: {Location}
+        //        """";
+        //}
     }
 }

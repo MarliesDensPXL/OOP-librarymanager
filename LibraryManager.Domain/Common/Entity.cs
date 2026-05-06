@@ -4,10 +4,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LibraryManager.Domain.Contracts
+namespace LibraryManager.Domain.Common
 {
-    public abstract class Entity
+    public class Entity
     {
-        public Guid Id { get; set; }
+        public Guid Id { get; }
+
+        protected Entity()
+        {
+            Id = Guid.NewGuid();
+        }
     }
 }

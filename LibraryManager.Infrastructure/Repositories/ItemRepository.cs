@@ -1,4 +1,4 @@
-﻿using LibraryManager.Application.Abstractions;
+﻿using LibraryManager.Domain.Abstractions;
 using LibraryManager.Domain.Common;
 using LibraryManager.Domain.Entities;
 
@@ -15,7 +15,6 @@ namespace LibraryManager.Infrastructure.Repositories
 
         public void Add(LibraryItem item)
         {
-            item.Id = Guid.NewGuid();
             _items.Add(item);
         }
 
@@ -26,497 +25,429 @@ namespace LibraryManager.Infrastructure.Repositories
 
         public LibraryItem GetById(Guid id)
         {
-            LibraryItem? existing = _items.FirstOrDefault(i => i.Id == id);
-
-            return existing ?? throw new KeyNotFoundException();
-        }
-
-        public void Remove(Guid id)
-        {
-            var item = GetById(id);
-            if (item != null)
-            {
-                _items.Remove(item);
-            }
+            var item = _items.FirstOrDefault(i => i.Id == id);
+            if (item == null)
+                throw new KeyNotFoundException($"No library item found with ID: {id}");
+            return item;
         }
 
         public void Update(LibraryItem updatedItem)
         {
-            var existingItem = GetById(updatedItem.Id);
-            if (existingItem != null)
-            {
-                existingItem.Title = updatedItem.Title;
-                existingItem.Genre = updatedItem.Genre;
-                existingItem.Year = updatedItem.Year;
-                existingItem.Location = updatedItem.Location;
-
-                if (existingItem is Book existingBook && updatedItem is Book updatedBook)
-                {
-                    existingBook.Isbn = updatedBook.Isbn;
-                    existingBook.Author = updatedBook.Author;
-                }
-                else if (existingItem is Game existingGame && updatedItem is Game updatedGame)
-                {
-                    existingGame.Platform = updatedGame.Platform;
-                    existingGame.Pegi = updatedGame.Pegi;
-                }
-            }
+            var index = _items.FindIndex(i => i.Id == updatedItem.Id);
+            if (index == -1)
+                throw new KeyNotFoundException($"No library item found with ID: {updatedItem.Id}");
+            _items[index] = updatedItem;
         }
 
         private void LoadSampleData()
         {
-            // Add 15 sample books with real ISBN numbers
-            _items.Add(new Book
-            {                                               
-                Id = Guid.NewGuid(),
-                Title = "The Great Gatsby",
-                Author = "F. Scott Fitzgerald",
-                Year = 1925,
-                Genre = "Classic Fiction",
-                Location = "A1-01",
-                Isbn = "978-0-7432-7356-5"
-            });
+            _items.Add(new Book(
+                Guid.NewGuid(),
+                "The Great Gatsby",
+                1925,
+                "A1-01",
+                "Classic Fiction",
+                "978-0-7432-7356-5",
+                "F. Scott Fitzgerald"
+            ));
 
-            _items.Add(new Book
-            {
-                Id = Guid.NewGuid(),
-                Title = "1984",
-                Author = "George Orwell",
-                Year = 1949,
-                Genre = "Dystopian Fiction",
-                Location = "A1-02",
-                Isbn = "978-0-452-28423-4"
-            });
+            _items.Add(new Book(
+                Guid.NewGuid(),
+                "1984",
+                1949,
+                "A1-02",
+                "Dystopian Fiction",
+                "978-0-452-28423-4",
+                "George Orwell"
+            ));
 
-            _items.Add(new Book
-            {
-                Id = Guid.NewGuid(),
-                Title = "To Kill a Mockingbird",
-                Author = "Harper Lee",
-                Year = 1960,
-                Genre = "Classic Fiction",
-                Location = "A1-03",
-                Isbn = "978-0-06-112008-4"
-            });
+            _items.Add(new Book(
+                Guid.NewGuid(),
+                "To Kill a Mockingbird",
+                1960,
+                "A1-03",
+                "Classic Fiction",
+                "978-0-06-112008-4",
+                "Harper Lee"
+            ));
 
-            _items.Add(new Book
-            {
-                Id = Guid.NewGuid(),
-                Title = "Harry Potter and the Philosopher's Stone",
-                Author = "J.K. Rowling",
-                Year = 1997,
-                Genre = "Fantasy",
-                Location = "A2-01",
-                Isbn = "978-0-7475-3269-9"
-            });
+            _items.Add(new Book(
+                Guid.NewGuid(),
+                "Harry Potter and the Philosopher's Stone",
+                1997,
+                "A2-01",
+                "Fantasy",
+                "978-0-7475-3269-9",
+                "J.K. Rowling"
+            ));
 
-            _items.Add(new Book
-            {
-                Id = Guid.NewGuid(),
-                Title = "The Hobbit",
-                Author = "J.R.R. Tolkien",
-                Year = 1937,
-                Genre = "Fantasy",
-                Location = "A2-02",
-                Isbn = "978-0-547-92822-7"
-            });
+            _items.Add(new Book(
+                Guid.NewGuid(),
+                "The Hobbit",
+                1937,
+                "A2-02",
+                "Fantasy",
+                "978-0-547-92822-7",
+                "J.R.R. Tolkien"
+            ));
 
-            _items.Add(new Book
-            {
-                Id = Guid.NewGuid(),
-                Title = "Pride and Prejudice",
-                Author = "Jane Austen",
-                Year = 1813,
-                Genre = "Romance",
-                Location = "A1-04",
-                Isbn = "978-0-14-143951-8"
-            });
+            _items.Add(new Book(
+                Guid.NewGuid(),
+                "Pride and Prejudice",
+                1813,
+                "A1-04",
+                "Romance",
+                "978-0-14-143951-8",
+                "Jane Austen"
+            ));
 
-            _items.Add(new Book
-            {
-                Id = Guid.NewGuid(),
-                Title = "The Catcher in the Rye",
-                Author = "J.D. Salinger",
-                Year = 1951,
-                Genre = "Classic Fiction",
-                Location = "A1-05",
-                Isbn = "978-0-316-76948-0"
-            });
+            _items.Add(new Book(
+                Guid.NewGuid(),
+                "The Catcher in the Rye",
+                1951,
+                "A1-05",
+                "Classic Fiction",
+                "978-0-316-76948-0",
+                "J.D. Salinger"
+            ));
 
-            _items.Add(new Book
-            {
-                Id = Guid.NewGuid(),
-                Title = "The Da Vinci Code",
-                Author = "Dan Brown",
-                Year = 2003,
-                Genre = "Thriller",
-                Location = "B1-01",
-                Isbn = "978-0-307-47427-7"
-            });
+            _items.Add(new Book(
+                Guid.NewGuid(),
+                "The Da Vinci Code",
+                2003,
+                "B1-01",
+                "Thriller",
+                "978-0-307-47427-7",
+                "Dan Brown"
+            ));
 
-            _items.Add(new Book
-            {
-                Id = Guid.NewGuid(),
-                Title = "The Hunger Games",
-                Author = "Suzanne Collins",
-                Year = 2008,
-                Genre = "Science Fiction",
-                Location = "B2-01",
-                Isbn = "978-0-439-02348-1"
-            });
+            _items.Add(new Book(
+                Guid.NewGuid(),
+                "The Hunger Games",
+                2008,
+                "B2-01",
+                "Science Fiction",
+                "978-0-439-02348-1",
+                "Suzanne Collins"
+            ));
 
-            _items.Add(new Book
-            {
-                Id = Guid.NewGuid(),
-                Title = "The Lord of the Rings",
-                Author = "J.R.R. Tolkien",
-                Year = 1954,
-                Genre = "Fantasy",
-                Location = "A2-03",
-                Isbn = "978-0-618-64561-5"
-            });
+            _items.Add(new Book(
+                Guid.NewGuid(),
+                "The Lord of the Rings",
+                1954,
+                "A2-03",
+                "Fantasy",
+                "978-0-618-64561-5",
+                "J.R.R. Tolkien"
+            ));
 
-            _items.Add(new Book
-            {
-                Id = Guid.NewGuid(),
-                Title = "Brave New World",
-                Author = "Aldous Huxley",
-                Year = 1932,
-                Genre = "Dystopian Fiction",
-                Location = "A1-06",
-                Isbn = "978-0-06-085052-4"
-            });
+            _items.Add(new Book(
+                Guid.NewGuid(),
+                "Brave New World",
+                1932,
+                "A1-06",
+                "Dystopian Fiction",
+                "978-0-06-085052-4",
+                "Aldous Huxley"
+            ));
 
-            _items.Add(new Book
-            {
-                Id = Guid.NewGuid(),
-                Title = "The Chronicles of Narnia",
-                Author = "C.S. Lewis",
-                Year = 1950,
-                Genre = "Fantasy",
-                Location = "A2-04",
-                Isbn = "978-0-06-076489-1"
-            });
+            _items.Add(new Book(
+                Guid.NewGuid(),
+                "The Chronicles of Narnia",
+                1950,
+                "A2-04",
+                "Fantasy",
+                "978-0-06-076489-1",
+                "C.S. Lewis"
+            ));
 
-            _items.Add(new Book
-            {
-                Id = Guid.NewGuid(),
-                Title = "Dune",
-                Author = "Frank Herbert",
-                Year = 1965,
-                Genre = "Science Fiction",
-                Location = "B2-02",
-                Isbn = "978-0-441-17271-9"
-            });
+            _items.Add(new Book(
+                Guid.NewGuid(),
+                "Dune",
+                1965,
+                "B2-02",
+                "Science Fiction",
+                "978-0-441-17271-9",
+                "Frank Herbert"
+            ));
 
-            _items.Add(new Book
-            {
-                Id = Guid.NewGuid(),
-                Title = "The Alchemist",
-                Author = "Paulo Coelho",
-                Year = 1988,
-                Genre = "Adventure",
-                Location = "B1-02",
-                Isbn = "978-0-06-112241-5"
-            });
+            _items.Add(new Book(
+                Guid.NewGuid(),
+                "The Alchemist",
+                1988,
+                "B1-02",
+                "Adventure",
+                "978-0-06-112241-5",
+                "Paulo Coelho"
+            ));
 
-            _items.Add(new Book
-            {
-                Id = Guid.NewGuid(),
-                Title = "The Shining",
-                Author = "Stephen King",
-                Year = 1977,
-                Genre = "Horror",
-                Location = "B1-03",
-                Isbn = "978-0-307-74365-9"
-            });
+            _items.Add(new Book(
+                Guid.NewGuid(),
+                "The Shining",
+                1977,
+                "B1-03",
+                "Horror",
+                "978-0-307-74365-9",
+                "Stephen King"
+            ));
 
-            // Add 15 sample games with actual data
-            _items.Add(new Game
-            {
-                Id = Guid.NewGuid(),
-                Title = "The Legend of Zelda: Breath of the Wild",
-                Year = 2017,
-                Genre = "Action-Adventure",
-                Location = "G1-01",
-                Platform = "Nintendo Switch",
-                Pegi = 12
-            });
+            _items.Add(new Game(
+                Guid.NewGuid(),
+                "The Legend of Zelda: Breath of the Wild",
+                2017,
+                "G1-01",
+                "Action-Adventure",
+                12,
+                "Nintendo Switch"
+            ));
 
-            _items.Add(new Game
-            {
-                Id = Guid.NewGuid(),
-                Title = "Red Dead Redemption 2",
-                Year = 2018,
-                Genre = "Action-Adventure",
-                Location = "G1-02",
-                Platform = "PlayStation 4",
-                Pegi = 18
-            });
+            _items.Add(new Game(
+                Guid.NewGuid(),
+                "Red Dead Redemption 2",
+                2018,
+                "G1-02",
+                "Action-Adventure",
+                18,
+                "PlayStation 4"
+            ));
 
-            _items.Add(new Game
-            {
-                Id = Guid.NewGuid(),
-                Title = "The Witcher 3: Wild Hunt",
-                Year = 2015,
-                Genre = "RPG",
-                Location = "G2-01",
-                Platform = "PC",
-                Pegi = 18
-            });
+            _items.Add(new Game(
+                Guid.NewGuid(),
+                "The Witcher 3: Wild Hunt",
+                2015,
+                "G2-01",
+                "RPG",
+                18,
+                "PC"
+            ));
 
-            _items.Add(new Game
-            {
-                Id = Guid.NewGuid(),
-                Title = "Minecraft",
-                Year = 2011,
-                Genre = "Sandbox",
-                Location = "G3-01",
-                Platform = "Multi-platform",
-                Pegi = 7
-            });
+            _items.Add(new Game(
+                Guid.NewGuid(),
+                "Minecraft",
+                2011,
+                "G3-01",
+                "Sandbox",
+                7,
+                "Multi-platform"
+            ));
 
-            _items.Add(new Game
-            {
-                Id = Guid.NewGuid(),
-                Title = "God of War",
-                Year = 2018,
-                Genre = "Action-Adventure",
-                Location = "G1-03",
-                Platform = "PlayStation 4",
-                Pegi = 18
-            });
+            _items.Add(new Game(
+                Guid.NewGuid(),
+                "God of War",
+                2018,
+                "G1-03",
+                "Action-Adventure",
+                18,
+                "PlayStation 4"
+            ));
 
-            _items.Add(new Game
-            {
-                Id = Guid.NewGuid(),
-                Title = "Super Mario Odyssey",
-                Year = 2017,
-                Genre = "Platformer",
-                Location = "G3-02",
-                Platform = "Nintendo Switch",
-                Pegi = 7
-            });
+            _items.Add(new Game(
+                Guid.NewGuid(),
+                "Super Mario Odyssey",
+                2017,
+                "G3-02",
+                "Platformer",
+                7,
+                "Nintendo Switch"
+            ));
 
-            _items.Add(new Game
-            {
-                Id = Guid.NewGuid(),
-                Title = "Elden Ring",
-                Year = 2022,
-                Genre = "Action RPG",
-                Location = "G2-02",
-                Platform = "PlayStation 5",
-                Pegi = 16
-            });
+            _items.Add(new Game(
+                Guid.NewGuid(),
+                "Elden Ring",
+                2022,
+                "G2-02",
+                "Action RPG",
+                16,
+                "PlayStation 5"
+            ));
 
-            _items.Add(new Game
-            {
-                Id = Guid.NewGuid(),
-                Title = "Halo Infinite",
-                Year = 2021,
-                Genre = "First-Person Shooter",
-                Location = "G4-01",
-                Platform = "Xbox Series X",
-                Pegi = 16
-            });
+            _items.Add(new Game(
+                Guid.NewGuid(),
+                "Halo Infinite",
+                2021,
+                "G4-01",
+                "First-Person Shooter",
+                16,
+                "Xbox Series X"
+            ));
 
-            _items.Add(new Game
-            {
-                Id = Guid.NewGuid(),
-                Title = "Animal Crossing: New Horizons",
-                Year = 2020,
-                Genre = "Simulation",
-                Location = "G3-03",
-                Platform = "Nintendo Switch",
-                Pegi = 3
-            });
+            _items.Add(new Game(
+                Guid.NewGuid(),
+                "Animal Crossing: New Horizons",
+                2020,
+                "G3-03",
+                "Simulation",
+                3,
+                "Nintendo Switch"
+            ));
 
-            _items.Add(new Game
-            {
-                Id = Guid.NewGuid(),
-                Title = "Cyberpunk 2077",
-                Year = 2020,
-                Genre = "Action RPG",
-                Location = "G2-03",
-                Platform = "PC",
-                Pegi = 18
-            });
+            _items.Add(new Game(
+                Guid.NewGuid(),
+                "Cyberpunk 2077",
+                2020,
+                "G2-03",
+                "Action RPG",
+                18,
+                "PC"
+            ));
 
-            _items.Add(new Game
-            {
-                Id = Guid.NewGuid(),
-                Title = "Horizon Forbidden West",
-                Year = 2022,
-                Genre = "Action RPG",
-                Location = "G2-04",
-                Platform = "PlayStation 5",
-                Pegi = 16
-            });
+            _items.Add(new Game(
+                Guid.NewGuid(),
+                "Horizon Forbidden West",
+                2022,
+                "G2-04",
+                "Action RPG",
+                16,
+                "PlayStation 5"
+            ));
 
-            _items.Add(new Game
-            {
-                Id = Guid.NewGuid(),
-                Title = "Ghost of Tsushima",
-                Year = 2020,
-                Genre = "Action-Adventure",
-                Location = "G1-04",
-                Platform = "PlayStation 4",
-                Pegi = 18
-            });
+            _items.Add(new Game(
+                Guid.NewGuid(),
+                "Ghost of Tsushima",
+                2020,
+                "G1-04",
+                "Action-Adventure",
+                18,
+                "PlayStation 4"
+            ));
 
-            _items.Add(new Game
-            {
-                Id = Guid.NewGuid(),
-                Title = "Stardew Valley",
-                Year = 2016,
-                Genre = "Simulation",
-                Location = "G3-04",
-                Platform = "Multi-platform",
-                Pegi = 7
-            });
+            _items.Add(new Game(
+                Guid.NewGuid(),
+                "Stardew Valley",
+                2016,
+                "G3-04",
+                "Simulation",
+                7,
+                "Multi-platform"
+            ));
 
-            _items.Add(new Game
-            {
-                Id = Guid.NewGuid(),
-                Title = "Gran Turismo 7",
-                Year = 2022,
-                Genre = "Racing",
-                Location = "G5-01",
-                Platform = "PlayStation 5",
-                Pegi = 3
-            });
+            _items.Add(new Game(
+                Guid.NewGuid(),
+                "Gran Turismo 7",
+                2022,
+                "G5-01",
+                "Racing",
+                3,
+                "PlayStation 5"
+            ));
 
-            _items.Add(new Game
-            {
-                Id = Guid.NewGuid(),
-                Title = "Forza Horizon 5",
-                Year = 2021,
-                Genre = "Racing",
-                Location = "G5-02",
-                Platform = "Xbox Series X",
-                Pegi = 3
-            });
+            _items.Add(new Game(
+                Guid.NewGuid(),
+                "Forza Horizon 5",
+                2021,
+                "G5-02",
+                "Racing",
+                3,
+                "Xbox Series X"
+            ));
 
-            // Add 12 sample magazines
-            _items.Add(new Magazine
-            {
-                Id = Guid.NewGuid(),
-                Title = "National Geographic",
-                IssueNumber = 245,
-                Year = 2023,
-                Genre = "Science & Nature",
-                Location = "M1-01"
-            });
+            _items.Add(new Magazine(
+                Guid.NewGuid(),
+                "National Geographic",
+                2023,
+                "M1-01",
+                "Science & Nature",
+                245
+            ));
 
-            _items.Add(new Magazine
-            {
-                Id = Guid.NewGuid(),
-                Title = "Time Magazine",
-                IssueNumber = 12,
-                Year = 2023,
-                Genre = "News & Politics",
-                Location = "M1-02"
-            });
+            _items.Add(new Magazine(
+                Guid.NewGuid(),
+                "Time Magazine",
+                2023,
+                "M1-02",
+                "News & Politics",
+                12
+            ));
 
-            _items.Add(new Magazine
-            {
-                Id = Guid.NewGuid(),
-                Title = "Scientific American",
-                IssueNumber = 328,
-                Year = 2023,
-                Genre = "Science",
-                Location = "M2-01"
-            });
+            _items.Add(new Magazine(
+                Guid.NewGuid(),
+                "Scientific American",
+                2023,
+                "M2-01",
+                "Science",
+                328
+            ));
 
-            _items.Add(new Magazine
-            {
-                Id = Guid.NewGuid(),
-                Title = "Forbes",
-                IssueNumber = 156,
-                Year = 2023,
-                Genre = "Business",
-                Location = "M3-01"
-            });
+            _items.Add(new Magazine(
+                Guid.NewGuid(),
+                "Forbes",
+                2023,
+                "M3-01",
+                "Business",
+                156
+            ));
 
-            _items.Add(new Magazine
-            {
-                Id = Guid.NewGuid(),
-                Title = "Wired",
-                IssueNumber = 89,
-                Year = 2023,
-                Genre = "Technology",
-                Location = "M2-02"
-            });
+            _items.Add(new Magazine(
+                Guid.NewGuid(),
+                "Wired",
+                2023,
+                "M2-02",
+                "Technology",
+                89
+            ));
 
-            _items.Add(new Magazine
-            {
-                Id = Guid.NewGuid(),
-                Title = "The Economist",
-                IssueNumber = 4521,
-                Year = 2023,
-                Genre = "Economics & Politics",
-                Location = "M3-02"
-            });
+            _items.Add(new Magazine(
+                Guid.NewGuid(),
+                "The Economist",
+                2023,
+                "M3-02",
+                "Economics & Politics",
+                4521
+            ));
 
-            _items.Add(new Magazine
-            {
-                Id = Guid.NewGuid(),
-                Title = "PC Gamer",
-                IssueNumber = 378,
-                Year = 2023,
-                Genre = "Gaming",
-                Location = "M4-01"
-            });
+            _items.Add(new Magazine(
+                Guid.NewGuid(),
+                "PC Gamer",
+                2023,
+                "M4-01",
+                "Gaming",
+                378
+            ));
 
-            _items.Add(new Magazine
-            {
-                Id = Guid.NewGuid(),
-                Title = "Edge",
-                IssueNumber = 395,
-                Year = 2023,
-                Genre = "Gaming",
-                Location = "M4-02"
-            });
+            _items.Add(new Magazine(
+                Guid.NewGuid(),
+                "Edge",
+                2023,
+                "M4-02",
+                "Gaming",
+                395
+            ));
 
-            _items.Add(new Magazine
-            {
-                Id = Guid.NewGuid(),
-                Title = "Nature",
-                IssueNumber = 615,
-                Year = 2023,
-                Genre = "Science",
-                Location = "M2-03"
-            });
+            _items.Add(new Magazine(
+                Guid.NewGuid(),
+                "Nature",
+                2023,
+                "M2-03",
+                "Science",
+                615
+            ));
 
-            _items.Add(new Magazine
-            {
-                Id = Guid.NewGuid(),
-                Title = "Popular Science",
-                IssueNumber = 142,
-                Year = 2023,
-                Genre = "Science & Technology",
-                Location = "M2-04"
-            });
+            _items.Add(new Magazine(
+                Guid.NewGuid(),
+                "Popular Science",
+                2023,
+                "M2-04",
+                "Science & Technology",
+                142
+            ));
 
-            _items.Add(new Magazine
-            {
-                Id = Guid.NewGuid(),
-                Title = "Vogue",
-                IssueNumber = 1328,
-                Year = 2023,
-                Genre = "Fashion",
-                Location = "M5-01"
-            });
+            _items.Add(new Magazine(
+                Guid.NewGuid(),
+                "Vogue",
+                2023,
+                "M5-01",
+                "Fashion",
+                1328
+            ));
 
-            _items.Add(new Magazine
-            {
-                Id = Guid.NewGuid(),
-                Title = "Sports Illustrated",
-                IssueNumber = 2847,
-                Year = 2023,
-                Genre = "Sports",
-                Location = "M6-01"
-            });
+            _items.Add(new Magazine(
+                Guid.NewGuid(),
+                "Sports Illustrated",
+                2023,
+                "M6-01",
+                "Sports",
+                2847
+            ));
         }
     }
 }

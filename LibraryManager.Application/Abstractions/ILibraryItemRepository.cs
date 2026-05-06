@@ -1,13 +1,12 @@
 ﻿using LibraryManager.Domain.Common;
 
-namespace LibraryManager.Application.Abstractions
+namespace LibraryManager.Domain.Abstractions
 {
     public interface ILibraryItemRepository
     {
         void Add(LibraryItem item);
         IEnumerable<LibraryItem> GetAll();
         LibraryItem GetById(Guid id);
-        void Remove(Guid id);
         void Update(LibraryItem updatedItem);
     }
 }

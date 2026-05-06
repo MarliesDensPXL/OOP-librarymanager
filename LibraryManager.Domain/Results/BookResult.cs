@@ -1,4 +1,4 @@
-﻿namespace LibraryManager.Application.Results
+﻿namespace LibraryManager.Domain.Results
 {
     public class BookResult
     {

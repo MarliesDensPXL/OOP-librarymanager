@@ -1,6 +1,6 @@
-﻿using LibraryManager.Application.Results;
+﻿using LibraryManager.Domain.Results;
 
-namespace LibraryManager.Application.Abstractions
+namespace LibraryManager.Domain.Abstractions
 {
     public interface IBookApiClient
     {
