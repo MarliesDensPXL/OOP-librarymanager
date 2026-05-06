@@ -10,7 +10,7 @@ In deze opgave werk je verder aan een bibliotheekbeheersysteem genaamd LibraryMa
 - Mogelijkheid om nieuwe boeken toe te voegen via een API die data automatisch ophaalt van een externe bron.
 - Uitleenstatus van boeken en games bijhouden, tijdschriften (magazines) kunnen niet worden uitgeleend!
 
-![Startup](Images/Startup.png)
+![Startup](Images/startup.png)
 
 ## Architectuur
 
