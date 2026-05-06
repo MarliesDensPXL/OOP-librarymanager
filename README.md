@@ -105,7 +105,7 @@ Maak een klasse `LibraryManager.Application.Services.LibraryService`:
     - Gebruik `$"https://openlibrary.org/api/books?bibkeys={key}&format=json&jscmd=data"` als URL om boekgegevens op te halen van de Open Library API met een `HttpClient`.
     - Het resultaat van de API-aanroep is een JSON-object dat de boekgegevens bevat. Je kunt deze gegevens deserialiseren naar een `Dictionary<string, OpenLibraryBookDto>`-object.
     - Gebruik bovenstaande `key`-variabele als sleutel om het `OpenLibraryBookDto`-object op te halen uit de dictionary. Dit object bevat de details van het boek.
-    - Gebruik de `MapToBookResult` methode om het `OpenLibraryBookDto`-object om te zetten naar een `BookResult` object dat door de applicatie kan worden gebruikt.
+    - Gebruik de `MapToBookResult` methode om het `OpenLibraryBookDto`-object om te zetten naar een `BookResult` object dat door de applicatie kan worden gebruikt. Omdat het `OpenLibraryBookDto`-object geen isbn waarde bevat moet je deze als extra parameter meegeven aan de `MapToBookResult` methode.
 
 > [!TIP]
 > De OpenLibrary DTO klassen vind je terug in de `LibraryManager.Infrastructure/Clients/Models` map. Deze klassen zijn al gedefinieerd en kunnen worden gebruikt om de JSON-respons van de API te deserialiseren.
