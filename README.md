@@ -10,6 +10,8 @@ In deze opgave werk je verder aan een bibliotheekbeheersysteem genaamd LibraryMa
 - Mogelijkheid om nieuwe boeken toe te voegen via een API die data automatisch ophaalt van een externe bron.
 - Uitleenstatus van boeken en games bijhouden, tijdschriften (magazines) kunnen niet worden uitgeleend!
 
+![Startup](Images/Startup.png)
+
 ## Architectuur
 
 LibraryManager is opgebouwd uit verschillende projecten:
@@ -19,7 +21,7 @@ LibraryManager is opgebouwd uit verschillende projecten:
 - LibraryManager.Infrastructure: Bevat de implementaties van de abstracties.
 - LibraryManager.Wpf: Bevat de gebruikersinterface voor interactie met de gebruikers.
 
-### Domain
+## Domain
 
 Vervolledig de `LibraryManager.Domain.Common`- en `LibraryManager.Domain.Enitities` namespace op basis van onderstaande diagram. Pas hierbij de SOLID principes zo goed mogelijk toe!
 
@@ -28,12 +30,12 @@ Vervolledig de `LibraryManager.Domain.Common`- en `LibraryManager.Domain.Enititi
 
 ![Domain Diagram](Images/DomainDiagram.png)
 
-#### Basis
+### Basis
 
 - Er kan geen instantie gemaakt worden van de `Entity` of `LibraryItem` klasse
 - Gebruik constructor chaining indien mogelijk
 
-#### ILoanable
+### ILoanable
 
 - Implementeer de `ILoanable` interface in de `Book` en `Game` klassen. 
 - De `LoanTo` methode:
@@ -46,11 +48,11 @@ Vervolledig de `LibraryManager.Domain.Common`- en `LibraryManager.Domain.Enititi
     - zet de `ReturnDate` property terug naar null`
 - De `IsAvailable` property geeft `true` terug als `LoanedBy` null is, anders `false` 
 
-### Application
+## Application
 
-#### Abstractions
+### Abstractions
 
-#### MemberService
+### MemberService
 
 Vervolledig de klasse `LibraryManager.Application.Services.MemberService`:
 
@@ -58,7 +60,7 @@ Vervolledig de klasse `LibraryManager.Application.Services.MemberService`:
 - Gebruik de `IMemberRepository` om leden te beheren 
 - Voorzie de methode `IEnumerable<Member> GetAllMembers()` die alle leden teruggeeft
 
-#### LibraryService
+### LibraryService
 
 Maak een klasse `LibraryManager.Application.Services.LibraryService`:
 
@@ -81,14 +83,14 @@ Maak een klasse `LibraryManager.Application.Services.LibraryService`:
     - Gebruik de `Return` methode van het item om het terug te brengen
     - Gebruik de ILibraryItemRepository om het bijgewerkte item op te slaan
 
-### Infrastructure
+## Infrastructure
 
-#### Repositories
+### Repositories
 
 - Implementeer de `ILibraryItemRepository` interface in de bestaande `ItemRepository` klasse. Deze klasse is verantwoordelijk voor het beheren van de bibliotheekitems.
 - Implementeer de `IMemberService` interface in de bestaande `MemberRepository` klasse. Deze klasse is verantwoordelijk voor het beheren van leden.
 
-#### Clients
+### Clients
 
 - Implementeer de `IBookApiClient` interface in de bestaande `BookApiClient` klasse. Deze klasse is verantwoordelijk voor het ophalen van boekgegevens van een externe API.
     - Gebruik `string key = $"ISBN:{new string(isbn.Where(c => char.IsDigit(c)).ToArray())}";` om de ISBN-waarde te formatteren voordat je deze gebruikt om gegevens op te halen van de API.
@@ -100,11 +102,43 @@ Maak een klasse `LibraryManager.Application.Services.LibraryService`:
 > [!TIP]
 > De OpenLibrary DTO klassen vind je terug in de `LibraryManager.Infrastructure/Clients/Models` map. Deze klassen zijn al gedefinieerd en kunnen worden gebruikt om de JSON-respons van de API te deserialiseren.
 
-### Presentation (WPF)
+## Presentation (WPF)
 
 - Maak in de constructor van de `MainWindow` klasse een instantie aan van de `LibraryService` en de `MemberService`
 - Gebruik deze services om de functionaliteit van de bibliotheek te ondersteunen in de UI
 - Werk alle TODO's in de `MainWindow.xaml.cs` klasse af om de UI te laten functioneren zoals bedoeld
+
+### Item details
+
+#### Boek
+
+![Book Details](Images/itemdetails-book.png)
+
+#### Game
+
+![Book Details](Images/itemdetails-game.png)
+
+#### Tijdschrift
+
+![Book Details](Images/itemdetails-magazine.png)
+
+### Loan info
+
+#### Loan
+
+![Loan](Images/loanitem1.png)
+![Loan](Images/loanitem2.png)
+
+#### Return
+
+![Return](Images/returnitem.png)
+![Return](Images/returnitem-confirm.png)
+
+### New book
+
+![New Book](Images/addnewbook1.png)
+![New Book](Images/addnewbook2.png)
+
 
 
 
