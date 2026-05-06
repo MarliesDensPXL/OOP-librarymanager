@@ -26,7 +26,7 @@ Vervolledig de `LibraryManager.Domain.Common`- en `LibraryManager.Domain.Enititi
 > [!NOTE]
 > Gebruik de bestaande klassen indien aanwezig!
 
-![Domain Diagram](DomainDiagram.png)
+![Domain Diagram](Images/DomainDiagram.png)
 
 #### Basis
 
@@ -105,4 +105,6 @@ Maak een klasse `LibraryManager.Application.Services.LibraryService`:
 - Maak in de constructor van de `MainWindow` klasse een instantie aan van de `LibraryService` en de `MemberService`
 - Gebruik deze services om de functionaliteit van de bibliotheek te ondersteunen in de UI
 - Werk alle TODO's in de `MainWindow.xaml.cs` klasse af om de UI te laten functioneren zoals bedoeld
+
+
 
