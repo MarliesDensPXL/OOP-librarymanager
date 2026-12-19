@@ -3,14 +3,14 @@
   <Class Name="LibraryManager.Domain.Entities.Member">
     <Position X="17" Y="3.25" Width="3.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAg=</HashCode>
+      <HashCode>AAAAAEAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAg=</HashCode>
       <FileName>Entities\Member.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="LibraryManager.Domain.Common.LibraryItem">
     <Position X="9" Y="3.25" Width="4.75" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAABAAAAEAEAAIAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Common\LibraryItem.cs</FileName>
     </TypeIdentifier>
   </Class>
@@ -21,5 +21,27 @@
       <FileName>Common\Entity.cs</FileName>
     </TypeIdentifier>
   </Class>
+  <Class Name="LibraryManager.Domain.Common.Magazine" Collapsed="true">
+    <Position X="17.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAA=</HashCode>
+      <FileName>Common\Magazine.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LibraryManager.Domain.Common.Book" Collapsed="true">
+    <Position X="14" Y="6" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAAAAAAAAAAAAAAAgAAAIAAAAQAAIAAAAAAAEIAAAAA=</HashCode>
+      <FileName>Common\Book.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Interface Name="LibraryManager.Domain.Common.ILoanable" Collapsed="true">
+    <Position X="10.25" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAAAAAAAAAAAAAAAAAAAIAAAAAAAIAAAAAAAEIAAAAA=</HashCode>
+      <FileName>Common\ILoanable.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
   <Font Name="Segoe UI" Size="9" />
 </ClassDiagram>

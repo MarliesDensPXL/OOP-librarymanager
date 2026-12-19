@@ -9,10 +9,18 @@ using System.Threading.Tasks;
 
 namespace LibraryManager.Domain.Entities
 {
-    public class Member 
+    public class Member : Entity
     {
         public string FirstName { get; }
+       
+    
         public string LastName { get; }
+        public string FullName => $"{FirstName} {LastName}";
 
-    }
+        public Member(Guid id, string firstName, string lastName) : base(id)
+        {
+            FirstName = firstName;
+            LastName = lastName;
+        }
+    }    
 }
