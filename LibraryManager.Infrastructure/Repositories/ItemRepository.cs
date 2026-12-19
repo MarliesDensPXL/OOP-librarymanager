@@ -1,10 +1,11 @@
-﻿using LibraryManager.Domain.Abstractions;
+﻿using LibraryManager.Application.Abstractions;
+
 using LibraryManager.Domain.Common;
 using LibraryManager.Domain.Entities;
 
 namespace LibraryManager.Infrastructure.Repositories
 {
-    public class ItemRepository 
+    public class ItemRepository : ILibraryItemRepository
     {
         private readonly List<LibraryItem> _items = new List<LibraryItem>();
 

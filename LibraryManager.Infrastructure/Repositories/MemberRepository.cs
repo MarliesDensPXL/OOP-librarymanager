@@ -1,9 +1,9 @@
 ﻿using LibraryManager.Domain.Entities;
-using LibraryManager.Domain.Abstractions;
+using LibraryManager.Application.Abstractions;
 
 namespace LibraryManager.Infrastructure.Repositories
 {
-    public class MemberRepository 
+    public class MemberRepository: IMemberRepository
     {
         private readonly List<Member> _members = new List<Member>();
 
