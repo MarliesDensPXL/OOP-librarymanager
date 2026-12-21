@@ -71,7 +71,6 @@ namespace LibraryManager.Application.Services
             {
                 throw new InvalidOperationException("Item kan niet worden teruggebracht.");
             }
-
         }
     }
 }

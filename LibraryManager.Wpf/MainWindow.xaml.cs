@@ -35,7 +35,6 @@ namespace LibraryManager.Wpf
             _libraryService = new LibraryService(libraryItemRepository, bookApiClient);
             IMemberRepository memberRepository = new MemberRepository();
             _memberService = new MemberService(memberRepository);
-
         }
 
         private void OnWindowLoaded(object sender, RoutedEventArgs e)
@@ -228,7 +227,6 @@ namespace LibraryManager.Wpf
             {
                 MessageBox.Show(ioe.Message);
             }
-
         }
 
         private async void OnAddBookButtonClicked(object sender, RoutedEventArgs e)
@@ -262,14 +260,10 @@ namespace LibraryManager.Wpf
             }
             //
             //Use one of the following ISBN codes to test:
-            //1. 9780439023481
+            //1. 9780439023481 => gelukt! 
             //2. 9780547928227
             //3. 9780307474278
             //4. 9780061122415
-
-
         }
-
-
     }
 }
