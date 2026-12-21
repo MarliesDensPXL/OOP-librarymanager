@@ -214,12 +214,15 @@ namespace LibraryManager.Wpf
             {
                 if (libraryItemsListBox.SelectedItem is LibraryItem item)
                 {
-                    MessageBoxResult result = MessageBox.Show("Are you sure you want to return this item?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
-                    if (result == MessageBoxResult.Yes)
+                    if (item is ILoanable loanable)
                     {
-                        _libraryService.ReturnItem(item.Id);
-                        DisplayItemDetails(item);
-                        DisplayLoanableInfo(item);
+                        MessageBoxResult result = MessageBox.Show($"Return item loaned by {loanable.LoanedBy}?", "Confirm return", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                    if (result == MessageBoxResult.Yes)
+                        {
+                            _libraryService.ReturnItem(item.Id);
+                            DisplayItemDetails(item);
+                            DisplayLoanableInfo(item);
+                        }
                     }
                 }
             }
@@ -240,7 +243,6 @@ namespace LibraryManager.Wpf
                 {
                     MessageBox.Show("Please enter isbn and location.");
                 }
-
                 else
                 {
                     newBook = await _libraryService.CreateBookFromOpenLibraryAsync(newBookIsbnTextBox.Text, newBookLocationTextBox.Text);
