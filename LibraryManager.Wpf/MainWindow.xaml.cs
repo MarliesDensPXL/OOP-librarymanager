@@ -12,6 +12,7 @@ using System.Windows.Media;
 using LibraryManager.Application.Services;
 using LibraryManager.Application.Abstractions;
 using System.Diagnostics.Eventing.Reader;
+using System.Linq.Expressions;
 
 
 namespace LibraryManager.Wpf
@@ -46,7 +47,6 @@ namespace LibraryManager.Wpf
         private void LoadLibraryItems(LibraryItem itemToSelect = null)
         {
             //Use LibraryService to get all items and set as ItemsSource for libraryItemsListBox
-            libraryItemsListBox.Items.Clear();
             IEnumerable<LibraryItem> items = _libraryService.GetAllItems();
             libraryItemsListBox.ItemsSource = items;
 
@@ -57,7 +57,6 @@ namespace LibraryManager.Wpf
                 libraryItemsListBox.SelectedItem = itemToSelect;
                 libraryItemsListBox.ScrollIntoView(itemToSelect);
             }
-
         }
 
         private void LoadMembers()
@@ -88,6 +87,7 @@ namespace LibraryManager.Wpf
             // Or if the item is not loanable, show "This item cannot be loaned" in the loanStatusTextBox and disable memberComboBox and buttons.
             if (selectedItem is ILoanable loanableItem)
             {
+                memberComboBox.IsEnabled = true; // opnieuw inschakelen, want als je eerst magazine selecteert, wordt de combobox gedisabled. Hier dus expliciet enablen. 
                 UpdateLoanStatus(loanableItem);
                 if (loanableItem.IsAvailable)
                 {
@@ -106,10 +106,8 @@ namespace LibraryManager.Wpf
                 memberComboBox.IsEnabled = false;
                 returnButton.IsEnabled = false;
                 loanButton.IsEnabled = false;
-
             }
-
-         }
+        }
 
         private void UpdateLoanStatus(ILoanable loanable)
         {
@@ -121,7 +119,7 @@ namespace LibraryManager.Wpf
             }
             else
             {
-                loanStatusTextBox.Text = $"Loaned to {loanable.LoanedBy}";
+                loanStatusTextBox.Text = $"Loaned to {loanable.LoanedBy} (Return: {loanable.ReturnDate?.ToString("d/MM/yyyy")})";
                 memberComboBox.IsEnabled = false;
             }
         }
@@ -141,11 +139,26 @@ namespace LibraryManager.Wpf
             genreTextBox.Text = item.Genre;
             locationTextBox.Text = item.Location;
 
-            //TODO: Show and populate type-specific properties based on the actual type of the item (Book, Game, Magazine)
+            //Show and populate type-specific properties based on the actual type of the item (Book, Game, Magazine)
+            if (item is Book book)
+            {
+                bookPropertiesGrid.Visibility = Visibility.Visible;
+                authorTextBox.Text = book.Author;
+                isbnTextBox.Text = book.Isbn;
+            }
 
+            else if (item is Game game)
+            {
+                gamePropertiesGrid.Visibility = Visibility.Visible;
+                pegiTextBox.Text = game.Pegi.ToString();
+                platformTextBox.Text = game.Platform;
+            }
+            else if (item is Magazine magazine)
+            {
+                magazinePropertiesGrid.Visibility = Visibility.Visible;
+                issueNumberTextBox.Text = magazine.IssueNumber.ToString();
+            }
         }
-
-
 
         private void ClearItemDetails()
         {
@@ -174,15 +187,47 @@ namespace LibraryManager.Wpf
 
         private void OnLoanButtonClicked(object sender, RoutedEventArgs e)
         {
-            //TODO: Use LibraryService to loan the selected item to the selected member, then refresh the item details to show updated loan status and enable/disable buttons accordingly.
-
+            //Use LibraryService to loan the selected item to the selected member, then refresh the item details to show updated loan status and enable/disable buttons accordingly.
+            try
+            {
+                if (libraryItemsListBox.SelectedItem is LibraryItem item && memberComboBox.SelectedItem is Member member)
+                {
+                    _libraryService.LoanItem(item.Id, member, DateTime.Today);
+                    DisplayItemDetails(item);
+                    DisplayLoanableInfo(item);
+                }
+            }
+            catch (KeyNotFoundException knfe)
+            {
+                MessageBox.Show(knfe.Message);
+            }
+            catch (InvalidOperationException ioe)
+            {
+                MessageBox.Show(ioe.Message);
+            }
         }
 
         private void OnReturnButtonClicked(object sender, RoutedEventArgs e)
         {
-            //TODO: Use LibraryService to return the selected item, then refresh the item details to show updated loan status and enable/disable buttons accordingly.
+            //Use LibraryService to return the selected item, then refresh the item details to show updated loan status and enable/disable buttons accordingly.
             //      Make sure to confirm the return action with the user before proceeding.
-
+            try
+            {
+                if (libraryItemsListBox.SelectedItem is LibraryItem item)
+                {
+                    MessageBoxResult result = MessageBox.Show("Are you sure you want to return this item?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                    if (result == MessageBoxResult.Yes)
+                    {
+                        _libraryService.ReturnItem(item.Id);
+                        DisplayItemDetails(item);
+                        DisplayLoanableInfo(item);
+                    }
+                }
+            }
+            catch (InvalidOperationException ioe)
+            {
+                MessageBox.Show(ioe.Message);
+            }
 
         }
 
@@ -190,7 +235,31 @@ namespace LibraryManager.Wpf
         {
             Book newBook;
 
-            //TODO: Use LibraryService to get book details from OpenLibrary API using the ISBN from newBookIsbnTextBox, then add it to the library and refresh the list.
+            //Use LibraryService to get book details from OpenLibrary API using the ISBN from newBookIsbnTextBox, then add it to the library and refresh the list.
+            try
+            {
+                if (string.IsNullOrWhiteSpace(newBookIsbnTextBox.Text) || string.IsNullOrWhiteSpace(newBookLocationTextBox.Text))
+                {
+                    MessageBox.Show("Please enter isbn and location.");
+                }
+
+                else
+                {
+                    newBook = await _libraryService.CreateBookFromOpenLibraryAsync(newBookIsbnTextBox.Text, newBookLocationTextBox.Text);
+                    LoadLibraryItems(newBook);
+
+                    newBookIsbnTextBox.Clear();
+                    newBookLocationTextBox.Clear();
+                }
+            }
+            catch (KeyNotFoundException knfe)
+            {
+                MessageBox.Show(knfe.Message);
+            }
+            catch (InvalidOperationException ioe)
+            {
+                MessageBox.Show(ioe.Message);
+            }
             //
             //Use one of the following ISBN codes to test:
             //1. 9780439023481
@@ -199,12 +268,6 @@ namespace LibraryManager.Wpf
             //4. 9780061122415
 
 
-
-
-            LoadLibraryItems(newbook);
-
-            newBookIsbnTextBox.Clear();
-            newBookLocationTextBox.Clear();
         }
 
 

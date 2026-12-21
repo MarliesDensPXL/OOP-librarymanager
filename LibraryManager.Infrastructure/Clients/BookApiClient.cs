@@ -49,22 +49,37 @@ namespace LibraryManager.Infrastructure.Clients
 
         public async Task<BookResult> GetBookByIsbnAsync(string isbn)
         {
-            string key = $"ISBN:{new string(isbn.Where(c => char.IsDigit(c)).ToArray())}";
-           
-            Dictionary<string, OpenLibraryBookDto>? dict =
-                await client.GetFromJsonAsync<Dictionary<string, OpenLibraryBookDto>>($"https://openlibrary.org/api/books?bibkeys={key}&format=json&jscmd=data");
-            if (dict is null) // controleren of er iets wordt opgehaald.
+            try
             {
-                throw new InvalidOperationException("De API gaf geen geldige boekgegevens terug.");
-            }    
+                string key = $"ISBN:{new string(isbn.Where(c => char.IsDigit(c)).ToArray())}";
 
-            if(!dict.TryGetValue(key, out OpenLibraryBookDto result)) // controleren of er een boek met dit isbn-nummer gevonden is
-            {
-                throw new KeyNotFoundException($"Geen boek gevonden met ISBN {isbn}");
+                Dictionary<string, OpenLibraryBookDto>? dict =
+                    await client.GetFromJsonAsync<Dictionary<string, OpenLibraryBookDto>>($"https://openlibrary.org/api/books?bibkeys={key}&format=json&jscmd=data");
+                if (dict is null) // controleren of er iets wordt opgehaald.
+                {
+                    throw new InvalidOperationException("De API gaf geen geldige boekgegevens terug.");
+                }
+
+                if (!dict.TryGetValue(key, out OpenLibraryBookDto result)) // controleren of er een boek met dit isbn-nummer gevonden is
+                {
+                    throw new KeyNotFoundException($"Geen boek gevonden met ISBN {isbn}");
+                }
+
+                return MapToBookResult(isbn, result);
             }
 
-            return MapToBookResult(isbn, result);
-
+            catch (HttpRequestException ex) 
+            {
+                throw new InvalidOperationException("Geen internet", ex); // oorspronkelijke fout mee doorgeven voor debugging.
+            }
+            catch (NotSupportedException ex)
+            {
+                throw new InvalidOperationException("Inhoud response foutief", ex);
+            }
+            catch (JsonException ex)
+            {
+                throw new InvalidOperationException("Ongeldig Json-formaat", ex);
+            }
 
         }
     }

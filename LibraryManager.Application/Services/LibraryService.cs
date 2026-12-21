@@ -21,11 +21,12 @@ namespace LibraryManager.Application.Services
             _bookApiClient = bookApiClient;
         }
 
-        public async Task CreateBookFromOpenLibraryAsync(string isbn, string location)
+        public async Task<Book> CreateBookFromOpenLibraryAsync(string isbn, string location)
         {
             BookResult result = await _bookApiClient.GetBookByIsbnAsync(isbn);
             Book newBook = new Book(result, location);
             _libraryItemRepository.Add(newBook);
+            return newBook;
         }
 
         public IEnumerable<LibraryItem> GetAllItems()
