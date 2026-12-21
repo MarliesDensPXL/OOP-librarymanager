@@ -1,6 +1,4 @@
-﻿using LibraryManager.Domain.Abstractions;
-using LibraryManager.Domain.Services;
-using LibraryManager.Domain.Common;
+﻿using LibraryManager.Domain.Common;
 using LibraryManager.Domain.Common;
 using LibraryManager.Domain.Entities;
 using LibraryManager.Infrastructure.Clients;
@@ -11,6 +9,9 @@ using System.Security.Policy;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using LibraryManager.Application.Services;
+using LibraryManager.Application.Abstractions;
+
 
 namespace LibraryManager.Wpf
 {
@@ -26,7 +27,12 @@ namespace LibraryManager.Wpf
         {
             InitializeComponent();
 
-            //TODO: Initialize services with their dependencies
+            //Initialize services with their dependencies
+            ILibraryItemRepository libraryItemRepository = new ItemRepository();
+            IBookApiClient bookApiClient = new BookApiClient();
+            _libraryService = new LibraryService(libraryItemRepository, bookApiClient);
+            IMemberRepository memberRepository = new MemberRepository();
+            _memberService = new MemberService(memberRepository);           
 
         }
 
@@ -38,24 +44,41 @@ namespace LibraryManager.Wpf
 
         private void LoadLibraryItems(LibraryItem itemToSelect = null)
         {
-            //TODO: Use LibraryService to get all items and set as ItemsSource for libraryItemsListBox
+            //Use LibraryService to get all items and set as ItemsSource for libraryItemsListBox
+            libraryItemsListBox.Items.Clear();
+            IEnumerable<LibraryItem> items = _libraryService.GetAllItems();
+            libraryItemsListBox.ItemsSource = items;
 
-
-            //TODO: If not null, set the itemToSelect as the selected item in the listbox and scroll it into view.
+            //If not null, set the itemToSelect as the selected item in the listbox and scroll it into view.
             //TIP: myListBox.ScrollIntoView(...)
+            if (itemToSelect is not null)
+            {
+                libraryItemsListBox.SelectedItem = itemToSelect;
+                libraryItemsListBox.ScrollIntoView(itemToSelect);
+            }
 
         }
 
         private void LoadMembers()
         {
-            //TODO: Use MemberService to get all members and set as ItemsSource for memberComboBox
-
+            //Use MemberService to get all members and set as ItemsSource for memberComboBox
+            memberComboBox.Items.Clear();
+           IEnumerable<Member> members = _memberService.GetAllMembers();
+            memberComboBox.ItemsSource = members;
         }
 
         private void OnLibraryItemsListBoxSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            //TODO: Call DisplayItemDetails + DisplayLoanableInfo OR ClearItemDetails when no item is selected
-
+            //Call DisplayItemDetails + DisplayLoanableInfo OR ClearItemDetails when no item is selected
+            if (libraryItemsListBox.SelectedItem is LibraryItem selectedItem)
+            {
+                DisplayItemDetails(selectedItem);
+                DisplayLoanableInfo(selectedItem);
+            }
+            else
+            {
+                ClearItemDetails();
+            }
         }
 
         private void DisplayLoanableInfo(LibraryItem selectedItem)
