@@ -11,6 +11,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using LibraryManager.Application.Services;
 using LibraryManager.Application.Abstractions;
+using System.Diagnostics.Eventing.Reader;
 
 
 namespace LibraryManager.Wpf
@@ -32,7 +33,7 @@ namespace LibraryManager.Wpf
             IBookApiClient bookApiClient = new BookApiClient();
             _libraryService = new LibraryService(libraryItemRepository, bookApiClient);
             IMemberRepository memberRepository = new MemberRepository();
-            _memberService = new MemberService(memberRepository);           
+            _memberService = new MemberService(memberRepository);
 
         }
 
@@ -63,7 +64,7 @@ namespace LibraryManager.Wpf
         {
             //Use MemberService to get all members and set as ItemsSource for memberComboBox
             memberComboBox.Items.Clear();
-           IEnumerable<Member> members = _memberService.GetAllMembers();
+            IEnumerable<Member> members = _memberService.GetAllMembers();
             memberComboBox.ItemsSource = members;
         }
 
@@ -83,16 +84,46 @@ namespace LibraryManager.Wpf
 
         private void DisplayLoanableInfo(LibraryItem selectedItem)
         {
-            //TODO: Call UpdateLoanStatus() and enable/disable loan/return buttons accordingly.
+            //Call UpdateLoanStatus() and enable/disable loan/return buttons accordingly.
             // Or if the item is not loanable, show "This item cannot be loaned" in the loanStatusTextBox and disable memberComboBox and buttons.
+            if (selectedItem is ILoanable loanableItem)
+            {
+                UpdateLoanStatus(loanableItem);
+                if (loanableItem.IsAvailable)
+                {
+                    returnButton.IsEnabled = false;
+                    loanButton.IsEnabled = true;
+                }
+                else
+                {
+                    returnButton.IsEnabled = true;
+                    loanButton.IsEnabled = false;
+                }
+            }
+            else
+            {
+                loanStatusTextBox.Text = "This item cannot be loaned";
+                memberComboBox.IsEnabled = false;
+                returnButton.IsEnabled = false;
+                loanButton.IsEnabled = false;
 
+            }
 
-        }
+         }
 
         private void UpdateLoanStatus(ILoanable loanable)
         {
-            //TODO: Update the loanStatusTextBox to show if the item is available or who it's loaned to, and enable/disable the memberComboBox accordingly.
-
+            //Update the loanStatusTextBox to show if the item is available or who it's loaned to, and enable/disable the memberComboBox accordingly.
+            if (loanable.IsAvailable)
+            {
+                loanStatusTextBox.Text = "Available";
+                memberComboBox.IsEnabled = true;
+            }
+            else
+            {
+                loanStatusTextBox.Text = $"Loaned to {loanable.LoanedBy}";
+                memberComboBox.IsEnabled = false;
+            }
         }
 
         private void DisplayItemDetails(LibraryItem item)
@@ -111,7 +142,7 @@ namespace LibraryManager.Wpf
             locationTextBox.Text = item.Location;
 
             //TODO: Show and populate type-specific properties based on the actual type of the item (Book, Game, Magazine)
-          
+
         }
 
 
@@ -151,8 +182,8 @@ namespace LibraryManager.Wpf
         {
             //TODO: Use LibraryService to return the selected item, then refresh the item details to show updated loan status and enable/disable buttons accordingly.
             //      Make sure to confirm the return action with the user before proceeding.
-            
-            
+
+
         }
 
         private async void OnAddBookButtonClicked(object sender, RoutedEventArgs e)
